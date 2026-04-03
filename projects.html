@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Projects</title>
+  <style>
+    /* ================= CSS UNCHANGED ================= */
+    body {
+      margin: 0;
+      font-family: "Cambria, Cochin, Georgia, Times, 'Times New Roman', serif";
+      background-color: #000;
+      color: white;
+      display: flex;
+      flex-direction: row;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      background-color: #111;
+      padding: 30px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 250px;
+      border-right: 1px solid #333;
+    }
+
+    .sidebar img {
+      width: 140px;
+      height: 140px;
+      border-radius: 15px;
+      object-fit: cover;
+      box-shadow: 0 0 20px rgba(0,174, 255, 0.4);
+      margin-bottom: 15px;
+    }
+
+    .sidebar h1 {
+      font-size: 1.5em;
+      margin: 0;
+      text-align: center;
+    }
+
+    .sidebar .links a {
+      display: block;
+      margin: 10px 0;
+      color: white;
+      text-decoration: none;
+      background: #222;
+      padding: 8px 12px;
+      border-radius: 8px;
+      text-align: center;
+      transition: background 0.3s;
+    }
+
+    .sidebar .links a:hover {
+      background: rgb(0, 174, 255);
+      color: black;
+    }
+
+    .demo-btn {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 10px 20px;
+      background-color: #007bff;
+      color: white;
+      font-weight: bold;
+      text-decoration: none;
+      border-radius: 6px;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    .demo-btn:hover {
+      background-color: #007bff;
+      transform: translateY(-2px);
+    }
+
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .navbar {
+      background: #111;
+      padding: 15px 30px;
+      border-bottom: 1px solid #333;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .navbar-list {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      flex-wrap: wrap;
+    }
+
+    .navbar-link {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 8px 15px;
+      border-radius: 6px;
+      transition: all 0.3s ease;
+    }
+
+    .navbar-link:hover,
+    .navbar-link.active {
+      background: rgb(0, 174, 255);
+      color: black;
+    }
+
+    .content {
+      padding: 40px;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: #111;
+      border: 1px solid #333;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 0 10px rgba(255, 215, 0, 0.1);
+    }
+
+    .card h3 {
+      margin-top: 0;
+      font-size: 1.3em;
+      color: rgb(0, 174, 255);
+    }
+
+    .card p {
+      color: #bbb;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        flex-direction: row;
+        justify-content: space-around;
+        padding: 15px 10px;
+        border-right: none;
+        border-bottom: 1px solid #333;
+        flex-wrap: wrap;
+      }
+
+      .sidebar img {
+        width: 80px;
+        height: 80px;
+        margin-bottom: 0;
+      }
+
+      .sidebar h1 {
+        font-size: 1.2em;
+      }
+
+      .sidebar .links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 5px;
+        width: 100%;
+        margin-top: 10px;
+      }
+
+      .navbar-list {
+        flex-direction: column;
+        gap: 10px;
+        padding: 10px 0;
+      }
+
+      .content {
+        padding: 20px;
+      }
+
+      .demo-btn {
+        width: 100%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <img src="pic.jpeg" alt="Profile Photo">
+    <h1>Sanjana Kudikala</h1>
+    <div class="links">
+      <a href="resume.pdf" target="_blank">📄 View Resume</a>
+      <a href="mailto:sanjanakudikala@gmail.com">✉️ Email</a>
+      <a href="https://www.linkedin.com/in/sanjana-kudikala-641609323/" target="_blank">🔗 LinkedIn</a>
+      <a href="https://github.com/Sanjana975-kudikala" target="_blank">💻 GitHub</a>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main">
+    <nav class="navbar">
+      <ul class="navbar-list">
+        <li><button class="navbar-link" onclick="window.location.href='index.html'" style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">About</button></li>
+        <li><button class="navbar-link" onclick="window.location.href='resume.html'" style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">Resume</button></li>
+        <li><button class="navbar-link active" onclick="window.location.href='projects.html'" style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">Projects</button></li>
+        <li><button class="navbar-link" onclick="window.location.href='contact.html'" style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">Contact</button></li>
+      </ul>
+    </nav>
+    <!-- Projects Section -->
+    <div class="content">
+      <h2>Projects</h2>
+
+      <div class="cards">
+
+        <div class="card">
+          <h3>Resume Screening System (Static)</h3>
+          <p>
+            Static web application that compares resumes with job descriptions using keyword-based matching logic.
+            Designed to demonstrate resume–job relevance scoring and clean UI design.
+          </p>
+          <a href="https://checkyourresume.netlify.app/" target="_blank" class="demo-btn">View Live Demo</a>
+        </div>
+
+        <div class="card">
+          <h3>Hydration Tracker – AquaPulse</h3>
+          <p>
+            Full-stack hydration tracking web app that helps users monitor daily water intake, maintain streaks,
+            and build healthy hydration habits. Deployed on Render.
+          </p>
+          <a href="https://hydration-tracker-j48l.onrender.com/" target="_blank" class="demo-btn">View Live Demo</a>
+        </div>
+
+        <div class="card">
+          <h3>AuraCoach – Interview Coach</h3>
+          <p>
+            An interview practice platform that analyzes voice and facial expressions to provide feedback
+            on confidence, clarity, eye contact, and speaking pace.
+          </p>
+          <a href="https://auracoach.onrender.com/" target="_blank" class="demo-btn">View Live Demo</a>
+        </div>
+
+        <!-- NEW PROJECTS -->
+        <div class="card">
+          <h3>SkillShare – Learning & Collaboration Platform (In Progress)</h3>
+          <p>
+            A community-driven platform where users can showcase skills, connect with peers, collaborate on
+            projects, and track personal growth with profiles, projects, and notifications.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>HireTalk AI – Smart Job Talk & Interview Assistant (In Progress)</h3>
+          <p>
+            An AI-powered job assistance platform that helps users practice interviews, generate job-specific
+            responses, analyze resumes, and improve communication skills through intelligent feedback.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</body>
+</html>

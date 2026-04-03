@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Portfolio</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+      background-color: #000;
+      color: white;
+      display: flex;
+      flex-direction: row;
+      min-height: 100vh;
+    }
+
+    /* Left Sidebar */
+    .sidebar {
+      background-color: #111;
+      padding: 30px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 250px;
+      border-right: 1px solid #333;
+    }
+
+    .sidebar img {
+      width: 140px;
+      height: 140px;
+      border-radius: 15px;
+      object-fit: cover;
+      box-shadow: 0 0 20px rgba(0,174, 255, 0.4);
+      margin-bottom: 15px;
+    }
+
+    .sidebar h1 {
+      font-size: 1.5em;
+      margin: 0;
+      text-align: center;
+    }
+
+    .sidebar .links a {
+      display: block;
+      margin: 10px 0;
+      color: white;
+      text-decoration: none;
+      background: #222;
+      padding: 8px 12px;
+      border-radius: 8px;
+      text-align: center;
+      transition: background 0.3s;
+    }
+
+    .sidebar .links a:hover {
+      background: rgb(0, 174, 255);
+      color: black;
+    }
+
+    /* Main Content */
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: #111;
+      padding: 15px 30px;
+      border-bottom: 1px solid #333;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .navbar-list {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      flex-wrap: wrap;
+    }
+
+    .navbar-link {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 8px 15px;
+      border-radius: 6px;
+      transition: all 0.3s ease;
+    }
+
+    .navbar-link:hover,
+    .navbar-link.active {
+      background: rgb(0, 174, 255);
+      color: black;
+    }
+
+    /* Page Sections */
+    .content {
+      padding: 40px;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .about {
+      max-width: 700px;
+      margin-bottom: 30px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: #111;
+      border: 1px solid #333;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 0 10px rgba(255, 215, 0, 0.1);
+    }
+
+    .card h3 {
+      margin-top: 0;
+      font-size: 1.3em;
+      color: rgb(0, 174, 255);
+    }
+
+    .card p {
+      color: #bbb;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      body {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        flex-direction: row;
+        justify-content: space-around;
+        padding: 15px 10px;
+        border-right: none;
+        border-bottom: 1px solid #333;
+        flex-wrap: wrap;
+      }
+
+      .sidebar img {
+        width: 80px;
+        height: 80px;
+        margin-bottom: 0;
+      }
+
+      .sidebar h1 {
+        font-size: 1.2em;
+        margin: 0;
+      }
+
+      .sidebar .links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 5px;
+        width: 100%;
+        margin-top: 10px;
+      }
+
+      .main {
+        width: 100%;
+      }
+
+      .navbar-list {
+        flex-direction: column;
+        gap: 10px;
+        padding: 10px 0;
+      }
+
+      .content {
+        padding: 20px;
+      }
+
+      .cards {
+        grid-template-columns: 1fr; /* stack cards vertically */
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <img src="pic.jpeg" alt="Profile Photo">
+    <h1>Sanjana Kudikala</h1>
+    <div class="links">
+      <a href="resume.pdf" target="_blank">📄 View Resume</a>
+      <a href="mailto:sanjanakudikala@gmail.com">✉️ Email</a>
+      <a href="https://www.linkedin.com/in/sanjana-kudikala-641609323/" target="_blank">🔗 LinkedIn</a>
+      <a href="https://github.com/Sanjana975-kudikala" target="_blank">💻 GitHub</a>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main">
+    <!-- Navbar -->
+    <nav class="navbar">
+      <ul class="navbar-list">
+        <li><button class="navbar-link active" data-nav-link onclick="window.location.href='index.html'" style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">About</button></li>
+        <li><button class="navbar-link" data-nav-link onclick="window.location.href='resume.html'" style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">Resume</button></li>
+        <li><button class="navbar-link" data-nav-link onclick="window.location.href='projects.html'" style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">Projects</button></li>
+        <li><button class="navbar-link" onclick="window.location.href='contact.html'" style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">Contact</button></li>
+      </ul>
+    </nav>
+
+    <!-- Page Sections -->
+    <div class="content">
+      <div class="about">
+        <h2>About Me</h2>
+        <p>
+         I am a passionate Computer Science Engineering student with a strong interest in web development, data structures & algorithms, and AI-based solutions. I enjoy building impactful projects that combine creativity and technology, such as resume screening systems, interview preparation platforms, and travel guide websites. Currently, I am improving my skills in Java, Node.js, MySQL, and frontend technologies to become a full-stack developer.
+        </p>
+      </div>
+
+      <h2>My Expertise</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Innovating with AI</h3>
+          <p>Exploring Artificial Intelligence to create smart applications that bring real value to people and industries.</p>
+        </div>
+        <div class="card">
+          <h3>Crafting Web Experiences</h3>
+          <p>Building responsive and interactive websites that combine functionality with user-friendly design.</p>
+        </div>
+        <div class="card">
+          <h3>Turning Ideas into Projects</h3>
+          <p>Developing innovative projects and research-based solutions that solve real-world challenges.</p>
+        </div>
+        <div class="card">
+          <h3>Learning & Sharing</h3>
+          <p>Participating in events, hackathons, and collaborations to expand knowledge and contribute to the community.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

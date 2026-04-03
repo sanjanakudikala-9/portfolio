@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact - My Portfolio</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+      background-color: #000;
+      color: white;
+      display: flex;
+      flex-direction: row;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background-color: #111;
+      padding: 30px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 250px;
+      border-right: 1px solid #333;
+    }
+
+    .sidebar img {
+      width: 140px;
+      height: 140px;
+      border-radius: 15px;
+      object-fit: cover;
+      box-shadow: 0 0 20px rgba(0,174, 255, 0.4);
+      margin-bottom: 15px;
+    }
+
+    .sidebar h1 {
+      font-size: 1.5em;
+      margin: 0;
+      text-align: center;
+    }
+
+    .sidebar .links a {
+      display: block;
+      margin: 10px 0;
+      color: white;
+      text-decoration: none;
+      background: #222;
+      padding: 8px 12px;
+      border-radius: 8px;
+      text-align: center;
+      transition: background 0.3s;
+    }
+
+    .sidebar .links a:hover {
+      background: rgb(0, 174, 255);
+      color: black;
+    }
+
+    /* Main */
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: #111;
+      padding: 15px 30px;
+      border-bottom: 1px solid #333;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .navbar-list {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      flex-wrap: wrap;
+    }
+
+    .navbar-link {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 8px 15px;
+      border-radius: 6px;
+      transition: all 0.3s ease;
+    }
+
+    .navbar-link:hover,
+    .navbar-link.active {
+      background: rgb(0, 174, 255);
+      color: black;
+    }
+
+    /* Content */
+    .content {
+      padding: 40px;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    h2 {
+      font-size: 1.8em;
+      color: rgb(0, 174, 255);
+      margin-bottom: 20px;
+    }
+
+    .contact-info {
+      margin-bottom: 30px;
+    }
+
+    .contact-info p {
+      margin: 10px 0;
+      color: #bbb;
+    }
+
+    .contact-info a {
+      color: rgb(0, 174, 255);
+      text-decoration: none;
+    }
+
+    .contact-form {
+      max-width: 600px;
+      background: #111;
+      padding: 25px;
+      border-radius: 15px;
+      border: 1px solid #333;
+      box-shadow: 0 0 10px rgba(255, 215, 0, 0.1);
+    }
+
+    .contact-form label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 18px;
+      border-radius: 8px;
+      border: 1px solid #333;
+      background: #000;
+      color: white;
+      font-size: 1rem;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      outline: none;
+      border-color: rgb(0, 174, 255);
+    }
+
+    .contact-form button {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      background: rgb(0, 174, 255);
+      color: black;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .contact-form button:hover {
+      background: white;
+      color: black;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 768px) {
+      body {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        flex-direction: row;
+        justify-content: space-around;
+        padding: 15px 10px;
+        border-right: none;
+        border-bottom: 1px solid #333;
+        flex-wrap: wrap;
+      }
+
+      .sidebar img {
+        width: 80px;
+        height: 80px;
+        margin-bottom: 0;
+      }
+
+      .sidebar h1 {
+        font-size: 1.2em;
+        margin: 0;
+      }
+
+      .sidebar .links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 5px;
+        width: 100%;
+        margin-top: 10px;
+      }
+
+      .navbar-list {
+        flex-direction: column;
+        gap: 10px;
+        padding: 10px 0;
+      }
+
+      .content {
+        padding: 20px;
+      }
+
+      .contact-form {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <img src="pic.jpeg" alt="Profile Photo">
+    <h1>Sanjana Kudikala</h1>
+    <div class="links">
+      <a href="resume.pdf" target="_blank">📄 View Resume</a>
+      <a href="mailto:sanjanakudikala@gmail.com">✉️ Email</a>
+      <a href="https://www.linkedin.com/in/sanjana-kudikala-641609323/" target="_blank">🔗 LinkedIn</a>
+      <a href="https://github.com/Sanjana975-kudikala" target="_blank">💻 GitHub</a>
+    </div>
+  </div>
+
+  <!-- Main -->
+  <div class="main">
+    <!-- Navbar -->
+    <nav class="navbar">
+      <ul class="navbar-list">
+        <li><button class="navbar-link" onclick="window.location.href='index.html'" style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">About</button></li>
+        <li><button class="navbar-link" onclick="window.location.href='resume.html'" style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">Resume</button></li>
+        <li><button class="navbar-link" onclick="window.location.href='projects.html'" style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">Projects</button></li>
+        <li><button class="navbar-link active" onclick="window.location.href='contact.html'" style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">Contact</button></li>
+      </ul>
+    </nav>
+
+    <!-- Content -->
+    <div class="content">
+      <h2>Get in Touch</h2>
+      <div class="contact-info">
+        <p>📧 Email: <a href="mailto:sanjanakudikala@gmail.com">sanjanakudikala@gmail.com</a></p>
+        <p>🔗 LinkedIn: <a href="https://www.linkedin.com/in/sanjana-kudikala-641609323/" target="_blank">Profile</a></p>
+        <p>💻 GitHub: <a href="https://github.com/Sanjana975-kudikala" target="_blank">Repositories</a></p>
+      </div>
+
+      <div class="contact-form">
+        <form action="https://formspree.io/f/mpwyqgdp" method="POST">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" name="name" placeholder="Enter your name" required>
+
+          <label for="email">Your Email</label>
+          <input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" placeholder="Write your message..." required></textarea>
+
+          <button type="submit">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

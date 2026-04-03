@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume — Sanjana Kudikala</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+      background-color: #000;
+      color: white;
+      display: flex;
+      flex-direction: row;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background-color: #111;
+      padding: 30px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 250px;
+      border-right: 1px solid #333;
+    }
+
+    .sidebar img {
+      width: 140px;
+      height: 140px;
+      border-radius: 15px;
+      object-fit: cover;
+      box-shadow: 0 0 20px rgba(0,174, 255, 0.4);
+      margin-bottom: 15px;
+    }
+
+    .sidebar h1 {
+      font-size: 1.5em;
+      margin: 0;
+      text-align: center;
+    }
+
+    .sidebar .links a {
+      display: block;
+      margin: 10px 0;
+      color: white;
+      text-decoration: none;
+      background: #222;
+      padding: 8px 12px;
+      border-radius: 8px;
+      text-align: center;
+      transition: background 0.3s;
+    }
+
+    .sidebar .links a:hover {
+      background: rgb(0, 174, 255);
+      color: black;
+    }
+
+    /* Main Content */
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: #111;
+      padding: 15px 30px;
+      border-bottom: 1px solid #333;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .navbar-list {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      flex-wrap: wrap;
+    }
+
+    .navbar-link {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 8px 15px;
+      border-radius: 6px;
+      transition: all 0.3s ease;
+    }
+
+    .navbar-link:hover,
+    .navbar-link.active {
+      background: rgb(0, 174, 255);
+      color: black;
+    }
+
+    /* Page Sections */
+    .content {
+      padding: 40px;
+      flex: 1;
+      overflow-y: auto;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    h2 {
+      color: rgb(0, 174, 255);
+      border-bottom: 1px solid rgb(0, 174, 255);
+      padding-bottom: 5px;
+      margin-bottom: 20px;
+    }
+
+    .timeline, .skills {
+      margin-bottom: 40px;
+    }
+
+    .timeline-list, .skills-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .timeline-item {
+      margin-bottom: 25px;
+      padding-left: 10px;
+      border-left: 3px solid rgb(0, 174, 255);
+    }
+
+    .timeline-item h4 {
+      margin: 0;
+      font-size: 1.2em;
+      color: #fff;
+    }
+
+    .timeline-item p.subtext {
+      margin: 2px 0 5px 0;
+      color: #bbb;
+      font-style: italic;
+    }
+
+    .timeline-item span {
+      font-size: 0.9em;
+      color: #888;
+    }
+
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .skills-item {
+      background: #111;
+      border: 1px solid #333;
+      border-radius: 15px;
+      padding: 20px;
+      flex: 1 1 250px;
+      box-shadow: 0 0 10px rgba(255, 215, 0, 0.1);
+    }
+
+    .skills-item h5 {
+      margin-top: 0;
+      color: rgb(0, 174, 255);
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 768px) {
+      body {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        flex-direction: row;
+        justify-content: space-around;
+        padding: 15px 10px;
+        border-right: none;
+        border-bottom: 1px solid #333;
+        flex-wrap: wrap;
+      }
+
+      .sidebar img {
+        width: 80px;
+        height: 80px;
+        margin-bottom: 0;
+      }
+
+      .sidebar h1 {
+        font-size: 1.2em;
+      }
+
+      .sidebar .links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 5px;
+        width: 100%;
+        margin-top: 10px;
+      }
+
+      .navbar-list {
+        flex-direction: column;
+        gap: 10px;
+        padding: 10px 0;
+      }
+
+      .content {
+        padding: 20px;
+      }
+
+      .skills-item {
+        flex: 1 1 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="sidebar">
+    <img src="pic.jpeg" alt="Profile Photo">
+    <h1>Sanjana Kudikala</h1>
+    <div class="links">
+      <a href="resume.pdf" target="_blank">📄 View Resume</a>
+      <a href="mailto:sanjanakudikala@gmail.com">✉️ Email</a>
+      <a href="https://www.linkedin.com/in/sanjana-kudikala-641609323/" target="_blank">🔗 LinkedIn</a>
+      <a href="https://github.com/Sanjana975-kudikala" target="_blank">💻 GitHub</a>
+    </div>
+  </div>
+
+  <div class="main">
+    <nav class="navbar">
+      <ul class="navbar-list">
+        <li><button class="navbar-link" onclick="window.location.href='index.html'" style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">About</button></li>
+        <li><button class="navbar-link active" onclick="window.location.href='resume.html'" style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">Resume</button></li>
+        <li><button class="navbar-link" onclick="window.location.href='projects.html'" style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">Projects</button></li>
+        <li><button class="navbar-link" onclick="window.location.href='contact.html'" style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">Contact</button></li>
+      </ul>
+    </nav>
+
+    <div class="content">
+      <section class="timeline">
+        <h2>Internships</h2>
+        <ol class="timeline-list">
+          <li class="timeline-item">
+            <h4>Data Automation — Central Institute of Tool Design, Ministry of MSME</h4>
+            <p class="subtext">Hyderabad, India</p>
+            <span>May 2025</span>
+            <p>
+              Automated data collection and reporting process using Python and Excel macros, reducing manual effort by 40%.
+            </p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="timeline">
+        <h2>Education</h2>
+        <ol class="timeline-list">
+          <li class="timeline-item">
+            <h4>Institute of Aeronautical Engineering, Hyderabad</h4>
+            <p class="subtext">B.Tech in Computer Science and Engineering</p>
+            <span>2023 – 2027 | CGPA: 8.5/10</span>
+          </li>
+          <li class="timeline-item">
+            <h4>SLB TS Residential Junior College for Girls, Vikarabad</h4>
+            <p class="subtext">Intermediate</p>
+            <span>2021 – 2023 | Percentage: 98.4%</span>
+          </li>
+          <li class="timeline-item">
+            <h4>Vivekananda Vidya Niketan High School, Hyderabad</h4>
+            <p class="subtext">SSC</p>
+            <span>2021 | GPA: 10/10</span>
+          </li>
+        </ol>
+      </section>
+
+      <section class="skills">
+        <h2>Technical Skills</h2>
+        <ul class="skills-list">
+          <li class="skills-item">
+            <h5>Languages</h5>
+            <p>JavaScript, Java, Python</p>
+          </li>
+          <li class="skills-item">
+            <h5>Front-end</h5>
+            <p>HTML, CSS</p>
+          </li>
+          <li class="skills-item">
+            <h5>Back-end</h5>
+            <p>Node.js</p>
+          </li>
+          <li class="skills-item">
+            <h5>Databases</h5>
+            <p>MySQL, MongoDB</p>
+          </li>
+          <li class="skills-item">
+            <h5>Tools</h5>
+            <p>Git, VS Code, IDLE</p>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</body>
+</html>
